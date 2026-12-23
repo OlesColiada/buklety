@@ -36,7 +36,7 @@ article{display:grid;grid-template-columns:min(44%,230px) minmax(0,1fr);gap:20px
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.acts>button,.acts>a{font:700 14px/1.15 Raleway,Arial,sans-serif;min-height:40px;padding:4px 6px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;display:grid;place-items:center;text-align:center}.acts>.go,.acts>.full{grid-column:1/-1}.acts>.go{font-size:16px;display:block}.more{display:none}
 .more{position:relative}.more summary{list-style:none;min-height:44px;display:grid;place-items:center;padding:6px 18px;border-radius:22px;background:var(--soft);font-weight:700;text-decoration:none}.more summary::-webkit-details-marker{display:none}
 .more>div{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:250px;padding:8px;border-radius:18px;background:light-dark(#fff,#16205c);box-shadow:0 8px 30px #0f1d6655}.more>div>*{display:flex;align-items:center;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;background:none;color:var(--ink);font:600 15px/1.25 Raleway,Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer}.more>div>*:hover{background:var(--soft)}
-button{font:700 16px/1.25 Raleway,Arial,sans-serif;min-height:44px;border-radius:22px;border:0;padding:8px 16px;cursor:pointer;color:var(--ink);background:var(--soft);text-align:center}
+button{font:700 16px/1.25 Raleway,Arial,sans-serif;max-width:100%;overflow-wrap:break-word;min-height:44px;border-radius:22px;border:0;padding:8px 16px;cursor:pointer;color:var(--ink);background:var(--soft);text-align:center}
 html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}
 #new,#pr,#gp,#ed,#cw,#ca,#kd,#pw{width:min(560px,calc(100% - 16px));height:fit-content;max-height:calc(100dvh - 24px);overflow:hidden;margin:auto;background:var(--bg);color:var(--ink);border-radius:20px}
 #new[open],#pr[open],#gp[open],#ed[open],#cw[open],#ca[open],#kd[open],#pw[open]{display:flex}dialog>form,dialog>.in{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start}:is(form,.in)>.bar{position:sticky;top:0;z-index:3;background:var(--bg)}#new::backdrop,#pr::backdrop,#gp::backdrop,#ed::backdrop,#cw::backdrop,#ca::backdrop,#kd::backdrop,#pw::backdrop{background:#0f1d66b0}
@@ -85,7 +85,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #pages.z div{cursor:zoom-out;overscroll-behavior:contain}
 #pages.z img{width:max(240%,1000px)}
 @media(min-width:700px){#pages.z img{width:1080px}}
-@media(max-width:600px){header nav{padding:0 12px}header nav a{padding:8px 14px;font-size:15px}header>div{gap:16px;padding:16px;flex-wrap:wrap}h1{flex:1}#add,#inst{flex:1 0 100%}header img{width:72px}main{padding:16px}article{gap:14px;grid-template-columns:46% minmax(0,1fr)}h3{font-size:19px}button{font-size:15px;padding:8px 10px}.w{display:none!important}.more{display:block}.acts{grid-template-columns:minmax(0,1fr) auto;gap:8px}.acts>button,.more summary{min-height:44px;font-size:15px}.side .tag{margin:2px 0}.side p{font-size:15px}}
+@media(max-width:600px){header nav{padding:0 8px;gap:2px}header nav a{padding:6px 7px;font-size:14px;line-height:1.2;text-align:center}#t1{flex:none}header>div{gap:16px;padding:16px;flex-wrap:wrap}h1{flex:1}#add,#inst{flex:1 0 100%}header img{width:72px}main{padding:16px}article{gap:14px;grid-template-columns:46% minmax(0,1fr)}h3{font-size:19px}button{font-size:15px;padding:8px 10px}.w{display:none!important}.more{display:block}.acts{grid-template-columns:minmax(0,1fr) auto;gap:8px}.acts>button,.more summary{min-height:44px;font-size:15px}.side .tag{margin:2px 0}.side p{font-size:15px}}
 @media(max-width:600px){article{gap:14px;grid-template-columns:48% minmax(0,1fr)}h3{font-size:19px}}
 @media(max-width:389px){.side h3{font-size:17px}.side p{font-size:14px;line-height:1.3}.acts{gap:6px}.side{gap:4px}.more summary{padding:6px 10px}}
 @media(max-width:600px){.acts>.go{grid-column:auto;font-size:15px;padding:4px 6px}.acts>.grp{font-size:14px}}
@@ -134,7 +134,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 </script>
 </head><body>
 <header><div><img src="icon.png" alt=""><h1>Буклети й ціни</h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 23.12.2026, 18:49</p></main>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 23.12.2026, 22:37</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
@@ -143,7 +143,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 <dialog id="pr" aria-labelledby="prh"><div class="in">
 <div class="bar"><h2 id="prh">Ціни</h2><button id="prx" class="x" aria-label="Закрити">×</button></div>
 <p id="prb"></p><div id="prl"></div></div></dialog>
-<script src="lock.js?v=af1e3cde"></script>
+<script src="lock.js?v=8bf663e6"></script>
 <script>{
 // ---- Ціни для груп під паролем (лише на сайті). Пароль відкриває ключ, ключ відкриває дані; на пристрої лишається ключ, а не пароль
 const LK=window.LOCK,un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let opened=false;
@@ -230,7 +230,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-no]'
 const full=b=>`${b.no} · ${b.title}, ${b.tag}`;
 const card=b=>`<article><div class="cv"><button class="cover" data-v="${b.id}" aria-label="Гортати: ${esc(b.title)}, ${esc(b.tag)}"><img src="${AS[`covers/${b.id}.jpg`]}" alt=""></button><button class="no" data-no="${b.no}" aria-label="Скопіювати ID ${b.no}" title="Натисніть, щоб скопіювати ID">${b.no}</button></div>
 <div class="side"><div><h3>${esc(b.title)}</h3><p class="tag">${esc(b.tag)}</p><p class="w">${esc(b.info)}</p>${b.countries.length>1?`<p class="w">${b.countries.map(c=>land[c]).join(', ')}</p>`:''}<p class="d">${b.n} стор., ${b.date}</p></div>
-<div class="acts"><button class="go" data-v="${b.id}">Гортати<span class="w"> буклет</span></button><button class="grp" data-c="${b.id}">Ціни</button></div></div><div class="pds">${(b.drive||[]).map((f,i)=>`<a class="pd" href="https://drive.google.com/uc?export=download&id=${f}" target="_blank" rel="noopener">${i?'PDF для телефону':'Скачати PDF'}</a>`).join('')}</div></article>`;
+<div class="acts"><button class="go" data-v="${b.id}">Гортати<span class="w"> буклет</span></button><button class="grp" data-c="${b.id}">Ціни</button></div></div><div class="pds">${(b.drive||[]).map((f,i)=>`<a class="pd" href="https://drive.google.com/uc?export=download&id=${f}" target="_blank" rel="noopener">${i?'Мобільний PDF':'Скачати PDF'}</a>`).join('')}</div></article>`;
 // ---- Пошук і країни. Сторінка країни: #country-КОД, буклет: #ID
 const when=b=>b.date.split('.').reverse().join('');
 const sorted=[...books].sort((a,b)=>when(b).localeCompare(when(a)));
