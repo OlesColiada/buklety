@@ -8,12 +8,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Raleway,Arial,sans-serif;font-feature-settings:"lnum";overflow-x:clip}
-header{background:#6C9CF0;color:#0f1d66}
+/* Шапка закріплена, --hh = її висота (рахує skins.html). На низькому екрані лишаються видимими тільки вкладки */
+html{scroll-padding-top:calc(var(--hh,0px) + 12px)}header{background:#6C9CF0;color:#0f1d66;position:sticky;top:0;z-index:6;box-shadow:0 2px 12px #0f1d6630}@media(max-height:480px){header:has(nav){top:calc(48px - var(--hh,48px))}html{scroll-padding-top:60px}}
 header>div,main{max-width:1160px;margin:auto;padding:24px 20px}
-header>div{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
-header img{width:96px;flex:none}
+header>div{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-block:12px}
+header img{width:64px;flex:none}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,6vw,52px)}
+h1{font-size:clamp(24px,5vw,42px)}
 h2{font-size:32px;margin:20px 0 16px}
 h3{font-size:25px}
 p{margin:0}
@@ -85,7 +86,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #pages.z div{cursor:zoom-out;overscroll-behavior:contain}
 #pages.z img{width:max(240%,1000px)}
 @media(min-width:700px){#pages.z img{width:1080px}}
-@media(max-width:600px){header nav{padding:0 8px;gap:2px}header nav a{padding:6px 7px;font-size:14px;line-height:1.2;text-align:center}#t1{flex:none}header>div{gap:16px;padding:16px;flex-wrap:wrap}h1{flex:1}#add,#inst{flex:1 0 100%}header img{width:72px}main{padding:16px}article{gap:14px;grid-template-columns:46% minmax(0,1fr)}h3{font-size:19px}button{font-size:15px;padding:8px 10px}.w{display:none!important}.more{display:block}.acts{grid-template-columns:minmax(0,1fr) auto;gap:8px}.acts>button,.more summary{min-height:44px;font-size:15px}.side .tag{margin:2px 0}.side p{font-size:15px}}
+@media(max-width:600px){header nav{padding:0 8px;gap:2px}header nav a{padding:6px 7px;font-size:14px;line-height:1.2;text-align:center}#t1{flex:none}header>div{gap:8px 12px;padding:10px 16px;flex-wrap:wrap}h1{flex:1 1 calc(100% - 120px);font-size:min(6.6vw,28px)}#add,#inst{flex:1 1 40%}header img{width:44px}main{padding:16px}article{gap:14px;grid-template-columns:46% minmax(0,1fr)}h3{font-size:19px}button{font-size:15px;padding:8px 10px}.w{display:none!important}.more{display:block}.acts{grid-template-columns:minmax(0,1fr) auto;gap:8px}.acts>button,.more summary{min-height:44px;font-size:15px}.side .tag{margin:2px 0}.side p{font-size:15px}}
 @media(max-width:600px){article{gap:14px;grid-template-columns:48% minmax(0,1fr)}h3{font-size:19px}}
 @media(max-width:389px){.side h3{font-size:17px}.side p{font-size:14px;line-height:1.3}.acts{gap:6px}.side{gap:4px}.more summary{padding:6px 10px}}
 @media(max-width:600px){.acts>.go{grid-column:auto;font-size:15px;padding:4px 6px}.acts>.grp{font-size:14px}}
@@ -103,7 +104,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 :root[data-skin=dark]{color-scheme:dark;--bg:#0c1440;--ink:#eaf1ff;--btn:#6C9CF0;--on:#0c1440;--soft:#22307a;--tag:#ff9a70}
 :root[data-skin=sea]{color-scheme:light;--bg:#e0effc;--ink:#14266f;--btn:#1B2E8E;--on:#fff;--soft:#c3dcf8;--tag:#a63000}
 [data-skin=paper] body{background:radial-gradient(38vw 30vw at 8% 22%,#dbe5f5b0,#dbe5f500 70%),radial-gradient(34vw 40vw at 94% 48%,#d5e2f7a0,#d5e2f700 70%),radial-gradient(46vw 28vw at 40% 96%,#e0e7f2c0,#e0e7f200 70%),var(--bg) fixed;background-attachment:fixed}
-[data-skin=paper] header{background:none;color:var(--ink);border-bottom:2px solid #6C9CF0}
+[data-skin=paper] header{background:var(--bg);color:var(--ink);border-bottom:2px solid #6C9CF0}
 [data-skin=paper] header nav a{color:var(--ink)}[data-skin=paper] header nav a[aria-current=true]{background:var(--btn);color:#fff}
 [data-skin=sea] header{background:linear-gradient(100deg,#14266f,#1B2E8E 45%,#2f63c4);color:#fff}
 [data-skin=sea] header nav a{color:#fff}[data-skin=sea] header nav a[aria-current=true]{color:var(--ink)}
@@ -114,7 +115,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .skn button{display:flex;align-items:center;gap:12px;width:100%;padding:6px 12px;border-radius:12px;background:none;color:var(--ink);font-size:16px;text-align:left}.skn button:hover,.skn button[aria-pressed=true]{background:var(--soft)}
 .skn i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #6C9CF0}.skn button[aria-pressed=true]::after{content:"✓";margin-left:auto}
 ::placeholder{color:var(--ink);opacity:.72}
-@media(max-width:600px){.skn+#add{flex:1 0 100%}}@media(max-width:350px){header h1{font-size:28px}}
+@media(max-width:600px){.skn+#add{flex:1 1 40%}}
 </style>
 <script>
 (()=>{const S={paper:['Папір','linear-gradient(135deg,#fff 50%,#dbe5f5 50%)'],dark:['Ніч','linear-gradient(135deg,#0c1440 50%,#22307a 50%)'],sea:['Море','linear-gradient(135deg,#1B2E8E 50%,#c3dcf8 50%)']},R=document.documentElement,K='rt-skin';
@@ -123,6 +124,7 @@ const show=k=>{if(!S[k])return;R.dataset.skin=k;for(const b of document.querySel
 // У каталозі вибір лежить ще й у його базі, щоб скін був той самий на іншому пристрої. На сайті бази немає
 const ref=async()=>{try{return(await window.claude?.use?.('db'))?.doc('prefs/skin')}catch{}};
 addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header h1');if(!h)return;
+  const hd=h.closest('header'),hh=()=>R.style.setProperty('--hh',hd.offsetHeight+'px');hh();new ResizeObserver(hh).observe(hd); // висота закріпленої шапки
   const d=document.createElement('details');d.className='skn';
   d.innerHTML='<summary aria-label="Скін" title="Скін"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.2-.5-1.500.4-2.800 1.900-2.800H18a3 3 0 0 0 3-3.200C20.700 7 16.800 3 12 3Z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/></svg></summary><div>'+Object.entries(S).map(([k,[n,g]])=>`<button type="button" data-skn="${k}" aria-pressed="false"><i style="background:${g}"></i>${n}</button>`).join('')+'</div>';
   h.after(d);show(R.dataset.skin);
@@ -134,7 +136,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 </script>
 </head><body>
 <header><div><img src="icon.png" alt=""><h1>Буклети й ціни</h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 23.12.2026, 22:37</p></main>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 24.12.2026, 06:39</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
@@ -143,7 +145,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 <dialog id="pr" aria-labelledby="prh"><div class="in">
 <div class="bar"><h2 id="prh">Ціни</h2><button id="prx" class="x" aria-label="Закрити">×</button></div>
 <p id="prb"></p><div id="prl"></div></div></dialog>
-<script src="lock.js?v=8bf663e6"></script>
+<script src="lock.js?v=1286fe60"></script>
 <script>{
 // ---- Ціни для груп під паролем (лише на сайті). Пароль відкриває ключ, ключ відкриває дані; на пристрої лишається ключ, а не пароль
 const LK=window.LOCK,un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let opened=false;
