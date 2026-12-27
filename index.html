@@ -127,6 +127,17 @@ abbr{text-decoration:none}
 ::placeholder{color:light-dark(#a9b1c0,#7884b0);opacity:1}
 #menu .skm{margin:4px 0 0;padding-top:8px;border-top:2px solid var(--soft)}#menu .skm p{display:flex;align-items:center;gap:12px;margin:0;padding:6px 16px;font-size:16px}#menu .skm button{min-height:44px;padding:6px 16px}#menu .skm button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
 @media(max-width:600px){.skn+#add{flex:1 1 40%}}
+/* Наведення мишкою: контур і трохи темніший фон. Одне правило для всіх клавіш каталогу, конструктора й сайту. Розміри не міняються: контур усередині, фон темнішає внутрішньою тінню. На телефоні не діє */
+:root{--hv:light-dark(#6C9CF0,#eaf1ff)}[data-skin=dark]{--hv:#eaf1ff}:is([data-skin=paper],[data-skin=sea]){--hv:#6C9CF0}
+@media(hover:hover) and (pointer:fine){
+:where(button,summary,.lands a,.acts>a,.more a,.pd,.sb a,#menu a,.sg label,#lands label){transition:box-shadow .15s}
+:is(button:not(:disabled),summary,.lands a,.acts>a,.more a,.pd,.sb a,#menu a,.sg label,#lands label):hover:not(:focus-visible):not(:has(:focus-visible)){outline:2px solid var(--hv)!important;outline-offset:-2px!important;box-shadow:inset 0 0 0 999px #0f1d6626!important}
+:root:root:root:root :is(header button,header summary):not(#menu *,.skn>div *):hover:not(:focus-visible){outline-color:#1B2E8E!important}
+:root:root:root:root header :is(#lg,#mb):hover:not(:focus-visible){outline:2px solid #1B2E8E!important;outline-offset:3px!important;box-shadow:inset 0 0 0 999px #0f1d6626,0 0 0 4px #0f1d6626!important}
+[data-skin=sea]:root:root:root:root :is(#lg,#mb,header button,header summary):not(#menu *,.skn>div *):hover:not(:focus-visible){outline-color:#9cc0ff!important}
+}
+@media(hover:hover) and (pointer:fine){:root:root:root:root :is(.go,.hm button,.nb button):hover:not(:focus-visible){box-shadow:inset 0 0 0 999px #0003!important}}
+@media(prefers-reduced-motion:reduce){:where(button,summary,a,label){transition:none!important}}
 </style>
 <script>
 (()=>{const S={paper:['Папір','linear-gradient(135deg,#fff 50%,#dbe5f5 50%)'],dark:['Ніч','linear-gradient(135deg,#0c1440 50%,#22307a 50%)'],sea:['Море','linear-gradient(135deg,#1B2E8E 50%,#c3dcf8 50%)']},R=document.documentElement,K='rt-skin';
@@ -148,7 +159,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 </script>
 </head><body>
 <header><div><button class="bk" id="bk" title="Назад" hidden><span>Назад</span></button><h1><a id="lg" href="#" title="Головна"><img src="icon.png" alt=""><span>Буклети й ціни</span></a></h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 22:27</p></main>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 23:57</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
