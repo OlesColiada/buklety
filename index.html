@@ -148,7 +148,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 </script>
 </head><body>
 <header><div><img src="icon.png" alt=""><h1>Буклети й ціни</h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 10:26</p></main>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 11:48</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
@@ -260,15 +260,15 @@ const text=()=>{const d=/\d+ д\S+$/.exec(bk.info)?.[0],top=`«${bk.title}», ${
   const all=(SND.groups(bk)||[]).filter(x=>gTotal(x)!=null),S=bySize(all);if(S)return`${top}\n\nСистема ${g('sdwy').value}, ціна з людини${!S.g.feeIn&&S.R[0][3]?` (збір ${money(S.R[0][3])} € окремо)`:''}:\n${S.R.map(([P,f,p,z])=>`${P}${f?` + ${f} безкоштовно`:' людей'}: ${money(S.g.feeIn?p+z:p)} €`).join('\n')}`;
   const G=all,fees=[...new Set(G.map(x=>x.feeIn||!x.fee?'':x.fee))],one=fees.length===1;if(!G.length)return'';
   return`${top}\n\nЦіна з людини${one&&fees[0]?` (збір ${fees[0]} € окремо)`:''}:\n${G.map(x=>`${x.paid}+${x.free}: ${(x.feeIn?[gTotal(x)]:each(x.price)).map(money).join(' / ')} €${!one&&!x.feeIn&&x.fee?` + збір ${x.fee} €`:''}`).join('\n')}`};
-const links=()=>{const t=T.value.trim(),u=link(),has=u&&t.includes(u),rest=has?t.replace(u,'').replace(/\n*Буклет:\s*$/,'').trim():t;g('sdwg').hidden=!has||!t;g('sdwg').href=`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(rest)}`;g('sdwv').href='viber://forward?text='+encodeURIComponent(has&&t.length>200?rest:t);g('sdwv').hidden=g('sdwc').hidden=!t};
+const cop=()=>mode()==='b'?'Копіювати посилання':'Копіювати';const links=()=>{const t=T.value.trim(),u=link(),has=u&&t.includes(u),rest=has?t.replace(u,'').replace(/\n*Буклет:\s*$/,'').trim():t;g('sdwg').hidden=!has||!t;g('sdwg').href=`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(rest)}`;g('sdwv').href='viber://forward?text='+encodeURIComponent(has&&t.length>200?rest:t);g('sdwv').hidden=g('sdwc').hidden=!t;/* буклет: досить кнопки PDF, посилання лише там, де файл передати не можна */if(mode()==='b'&&(file||!u))g('sdwg').hidden=g('sdwv').hidden=g('sdwc').hidden=true;g('sdwc').textContent=cop()};
 const main=()=>{if(mode()==='b'){F.hidden=!file;F.disabled=file==='wait';F.textContent=file==='wait'?'Готую PDF…':'Надіслати PDF'}else{F.hidden=!T.value.trim()||!can({text:'a'});F.disabled=false;F.textContent='Надіслати'}};
-const draw=()=>{T.value=text();const p=mode()==='p';g('sdwk').hidden=!p||!(SND.groups(bk)||[]).some(x=>x.by&&gTotal(x)!=null);T.hidden=!T.value;M.textContent=p?SND.groups(bk)===null?'Спершу відкрийте «Ціни» на картці.':!T.value?'Ціни ще не вказано.':SND.warn?.(bk)||'':'';links();main()};
+const draw=()=>{T.value=text();const p=mode()==='p';g('sdwk').hidden=!p||!(SND.groups(bk)||[]).some(x=>x.by&&gTotal(x)!=null);T.hidden=!p||!T.value;M.textContent=p?SND.groups(bk)===null?'Спершу відкрийте «Ціни» на картці.':!T.value?'Ціни ще не вказано.':SND.warn?.(bk)||'':'';links();main()};
 sdw.addEventListener('change',e=>{if(e.target.name==='sdwo'||e.target.id==='sdwy')draw()});T.oninput=()=>{links();main()};
 g('sdwy').value='15+1';const probe=()=>can({files:[new File([new Uint8Array(1)],'a.pdf',{type:'application/pdf'})]});
 SND.open=async b=>{bk=b;const my=++turn;file=probe()?'wait':null;g('sdwb').textContent=`${b.no} · ${b.title}, ${b.tag}`;sdw.querySelector('[value=b]').checked=true;draw();if(!sdw.open)sdw.showModal();sdw.firstElementChild.scrollTop=0;if(!file)return;
-  let f=null;try{const x=await SND.file(b);if(x){f=new File([x],FN(b),{type:'application/pdf'});if(!can({files:[f]}))f=null}}catch(e){console.warn('share file',e?.code||e)}if(my!==turn)return;file=f;main();if(!f&&mode()==='b')M.textContent='PDF не підготувався. Можна надіслати посилання.'};
-F.onclick=async()=>{try{await navigator.share(mode()==='b'?{files:[file]}:{text:T.value.trim()})}catch(e){if(e.name==='AbortError')return;console.warn('share',e.name);M.textContent=mode()==='b'?'Файл не передався. Надішліть посилання кнопками нижче.':'Не вдалося. Скористайтеся кнопками нижче.'}};
-g('sdwc').onclick=async e=>{const k=e.currentTarget,ok=await copyText(T.value.trim());k.textContent=ok?'Скопійовано':'Не вдалося';setTimeout(()=>{k.textContent='Копіювати'},1500)};
+  let f=null;try{const x=await SND.file(b);if(x){f=new File([x],FN(b),{type:'application/pdf'});if(!can({files:[f]}))f=null}}catch(e){console.warn('share file',e?.code||e)}if(my!==turn)return;file=f;links();main();if(!f&&mode()==='b')M.textContent='PDF не підготувався. Можна надіслати посилання.'};
+F.onclick=async()=>{try{await navigator.share(mode()==='b'?{files:[file]}:{text:T.value.trim()})}catch(e){if(e.name==='AbortError')return;console.warn('share',e.name);if(mode()==='b'){file=null;links();main()}M.textContent=mode()==='b'?'Файл не передався. Надішліть посилання кнопками вище.':'Не вдалося. Скористайтеся кнопками нижче.'}};
+g('sdwc').onclick=async e=>{const k=e.currentTarget,ok=await copyText(T.value.trim());k.textContent=ok?'Скопійовано':'Не вдалося';setTimeout(()=>{k.textContent=cop()},1500)};
 g('sdwx').onclick=()=>sdw.close();sdw.addEventListener('close',()=>{turn++;file=null});
 document.addEventListener('click',e=>{const x=e.target.closest('[data-snd]');if(x)SND.open(SND.books.find(b=>b.id===x.dataset.snd))})}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-no]');if(!b)return;const ok=await copyText(b.dataset.no);b.focus();b.textContent=ok?'Скопійовано':'Не вдалося';clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.no},1500)});
