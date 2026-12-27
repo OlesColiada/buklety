@@ -148,7 +148,7 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
 </script>
 </head><body>
 <header><div><button class="bk" id="bk" title="Назад" hidden><span>Назад</span></button><h1><a id="lg" href="#" title="Головна"><img src="icon.png" alt=""><span>Буклети й ціни</span></a></h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 17:22</p></main>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 17:26</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
@@ -230,7 +230,9 @@ const calcOpen=(title,node)=>{document.getElementById('cwb').textContent=title;d
 // ---- Ціна групи: price = ціна туру без збору, fee = туристично-сервісний збір, feeIn = збір включений у ціну (одна сума) чи показаний окремо, com = комісія, що вже в ціні (сума або %)
 const money=x=>(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,'').replace('.',',');
 const each=t=>String(t||'').split('/').map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x));
-const groupSum=d=>{const p=each(d.price),f=each(d.fee),all=p.map((x,i)=>x+(f[i]??f[0]??0)).map(money).join(' / '),base=p.map(money).join(' / '),lines=[];if(!p.length)return{total:'',lines};
+// Ціна з людини завжди ціле число, заокруглене вгору (Alex 27.12.2026); збір окремо лишається як є, а якщо він у вартості, цілим є підсумок
+const upE=x=>Math.ceil(Math.round(x*100)/100-1e-9);
+const groupSum=d=>{const p=each(d.price),f=each(d.fee),all=p.map((x,i)=>upE(x+(f[i]??f[0]??0))).join(' / '),base=p.map(upE).join(' / '),lines=[];if(!p.length)return{total:'',lines};
   if(f.length)lines.push(d.feeIn?'Туристично-сервісний збір включений у ціну':'Туристично-сервісний збір окремо');
   if(d.com)lines.push(`Комісія в ціні ${/%/.test(d.com)?`${d.com} (${p.map(x=>money(x*each(d.com)[0]/100)).join(' / ')} €)`:`${d.com} €`}`);
   return{total:d.feeIn||!f.length?all:`${base} € + збір ${d.fee}`,lines}};
@@ -242,15 +244,15 @@ document.addEventListener('click',e=>{const d=beyond(e);if(d&&d===outside)d.quer
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
 // ---- Пошук за бюджетом: ціна з людини разом зі збором, якщо він окремо. Система групи будь-яка: береться найдешевша (Alex 27.12.2026: «просто пошук туру по ціні по будь-якій моделі»). Тури без ціни лише перелічені внизу
 const BU={v:''},BUG=['10+1','12+1','15+1','20+1'],buMax=()=>{const x=parseFloat(BU.v.replace(/\s/g,'').replace(',','.'));return x>0?x:0};
-const gTotal=g=>{const p=each(g?.price)[0];return p>0?p+(g.feeIn?0:each(g.fee)[0]||0):null};
-// найдешевша ціна туру й усі системи, де вона така сама: [сума, '15+1, 20+1']
-const buBest=G=>{const L=(G||[]).map(g=>[gTotal(g),`${g.paid}+${g.free}`,+g.paid]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]||a[2]-b[2]);return L.length?[L[0][0],L.filter(x=>money(x[0])===money(L[0][0])).map(x=>x[1]).join(', ')]:null};
+const gTotal=g=>{const p=each(g?.price)[0];const f=each(g?.fee)[0]||0;return p>0?g.feeIn?upE(p+f):upE(p)+f:null};
+// найдешевша ціна туру й усі системи, де вона така сама: [сума зі збором, '15+1, 20+1', збір окремо]
+const buBest=G=>{const L=(G||[]).map(g=>[gTotal(g),`${g.paid}+${g.free}`,+g.paid,g.feeIn?0:each(g.fee)[0]||0]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]||a[2]-b[2]);return L.length?[L[0][0],L.filter(x=>money(x[0])===money(L[0][0])).map(x=>x[1]).join(', '),L[0][3]]:null};
 const buForm=`<div class="bu"><div><label for="bv">Бюджет, €</label><input id="bv" inputmode="decimal" autocomplete="off" placeholder="300"></div></div>`;
 const buBind=draw=>{const v=document.getElementById('bv');if(!v)return;v.value=BU.v;v.oninput=()=>{BU.v=v.value;draw()}};
-const buLine=G=>{const s=buBest(G);return `<span class="bp">${s?`${money(s[0])} €<small>${s[1]}</small>`:'Ціни немає'}</span>`};
+const buLine=G=>{const s=buBest(G);return `<span class="bp">${s?`${money(s[0]-s[2])} €${s[2]?`<small>+ збір ${money(s[2])} €</small>`:''}<small>${s[1]}</small>`:'Ціни немає'}</span>`};
 const buFind=(L,get,{card,pairs,twin,num,bad=()=>false})=>{const max=buMax(),sum=b=>bad(b)?null:buBest(get(b))?.[0]??null,by=(a,b)=>sum(a)-sum(b),P=L.filter(b=>sum(b)!=null).sort(by),in1=P.filter(b=>sum(b)<=max),near=P.filter(b=>sum(b)>max&&sum(b)<=max*1.1&&!in1.includes(twin(b)));
   const sec=(h,l)=>l.length?`<h2>${h(l.length)}</h2><section>${l.map(card).join('')}</section>`:'',ids=(t,l)=>l.length?`<p class="bn">${t}: ${l.map(b=>b.no).sort().join(', ')}</p>`:'';
-  return`<p class="bh">Ціна з людини разом зі збором</p>`+(in1.length?sec(n=>`У бюджеті: ${num(n)}`,pairs(in1).sort(by)):'<h2>У цей бюджет турів немає</h2>')+(near.length?sec(()=>'Трохи дорожче, до 10%',pairs(near).sort(by)):in1.length||!P.length?'':sec(()=>'Найближче за ціною',[P[0]]))+ids('Без ціни',L.filter(b=>!bad(b)&&sum(b)==null))+ids('Не пораховано готелі',L.filter(bad))};
+  return`<p class="bh">Збір враховано в бюджеті</p>`+(in1.length?sec(n=>`У бюджеті: ${num(n)}`,pairs(in1).sort(by)):'<h2>У цей бюджет турів немає</h2>')+(near.length?sec(()=>'Трохи дорожче, до 10%',pairs(near).sort(by)):in1.length||!P.length?'':sec(()=>'Найближче за ціною',[P[0]]))+ids('Без ціни',L.filter(b=>!bad(b)&&sum(b)==null))+ids('Не пораховано готелі',L.filter(bad))};
 // ---- «Поділитись»: PDF файлом через меню телефона, текст і ціни в Telegram, Viber або копією. SND.file(b) = Blob, SND.link(b), SND.groups(b) = null, якщо ціни закриті
 const SND={},sdw=document.createElement('dialog');sdw.id='sdw';sdw.setAttribute('aria-labelledby','sdwh');
 sdw.innerHTML=`<div class="in"><div class="bar"><h2 id="sdwh">Поділитись</h2><button type="button" id="sdwx" class="x" aria-label="Закрити">×</button></div><p id="sdwb"></p><fieldset class="sg" aria-label="Що надіслати"><label><input type="radio" name="sdwo" value="b">Буклет</label><label><input type="radio" name="sdwo" value="p">Ціни</label></fieldset><div id="sdwk"><label for="sdwy">Система групи</label><select id="sdwy">${BUG.map(k=>`<option>${k}</option>`).join('')}<option value="">Усі системи</option></select></div><textarea id="sdwt" aria-label="Текст повідомлення"></textarea><div class="sb"><button type="button" class="go" id="sdwf"></button><a id="sdwg" target="_blank" rel="noopener">Telegram</a><a id="sdwv">Viber</a><button type="button" id="sdwc">Копіювати</button></div><p id="sdwm" role="status"></p></div>`;
@@ -259,9 +261,9 @@ const can=d=>{try{return!!navigator.canShare?.(d)}catch{return false}},FN=b=>`${
 const mode=()=>sdw.querySelector('[name=sdwo]:checked').value,link=()=>SND.link(bk)||'';
 /* одна система на 40, 45, 50, 55 платних: g.by = [[платних, безкоштовних, ціна, збір]] */const bySize=L=>{const x=L.find(x=>`${x.paid}+${x.free}`===g('sdwy').value),R=(x?.by||[]).filter(r=>r[0]>=40);return R.length?{g:x,R}:null};
 const text=()=>{const d=/\d+ д\S+$/.exec(bk.info)?.[0],top=`«${bk.title}», ${bk.tag[0].toLowerCase()+bk.tag.slice(1)}${d?`, ${d}`:''}`,end=link()?`\n\nБуклет: ${link()}`:'';if(mode()==='b')return top+end;
-  const all=(SND.groups(bk)||[]).filter(x=>gTotal(x)!=null),S=bySize(all);if(S)return`${top}\n\nСистема ${g('sdwy').value}, ціна з людини${!S.g.feeIn&&S.R[0][3]?` (збір ${money(S.R[0][3])} € окремо)`:''}:\n${S.R.map(([P,f,p,z])=>`${P}${f?` + ${f} безкоштовно`:' людей'}: ${money(S.g.feeIn?p+z:p)} €`).join('\n')}`;
+  const all=(SND.groups(bk)||[]).filter(x=>gTotal(x)!=null),S=bySize(all);if(S)return`${top}\n\nСистема ${g('sdwy').value}, ціна з людини${!S.g.feeIn&&S.R[0][3]?` (збір ${money(S.R[0][3])} € окремо)`:''}:\n${S.R.map(([P,f,p,z])=>`${P}${f?` + ${f} безкоштовно`:' людей'}: ${upE(S.g.feeIn?p+z:p)} €`).join('\n')}`;
   const G=all,fees=[...new Set(G.map(x=>x.feeIn||!x.fee?'':x.fee))],one=fees.length===1;if(!G.length)return'';
-  return`${top}\n\nЦіна з людини${one&&fees[0]?` (збір ${fees[0]} € окремо)`:''}:\n${G.map(x=>`${x.paid}+${x.free}: ${(x.feeIn?[gTotal(x)]:each(x.price)).map(money).join(' / ')} €${!one&&!x.feeIn&&x.fee?` + збір ${x.fee} €`:''}`).join('\n')}`};
+  return`${top}\n\nЦіна з людини${one&&fees[0]?` (збір ${fees[0]} € окремо)`:''}:\n${G.map(x=>`${x.paid}+${x.free}: ${(x.feeIn?[gTotal(x)]:each(x.price).map(upE)).join(' / ')} €${!one&&!x.feeIn&&x.fee?` + збір ${x.fee} €`:''}`).join('\n')}`};
 const cop=()=>mode()==='b'?'Копіювати посилання':'Копіювати';const links=()=>{const t=T.value.trim(),u=link(),has=u&&t.includes(u),rest=has?t.replace(u,'').replace(/\n*Буклет:\s*$/,'').trim():t;g('sdwg').hidden=!has||!t;g('sdwg').href=`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(rest)}`;g('sdwv').href='viber://forward?text='+encodeURIComponent(has&&t.length>200?rest:t);g('sdwv').hidden=g('sdwc').hidden=!t;/* буклет: досить кнопки PDF, посилання лише там, де файл передати не можна */if(mode()==='b'&&(file||!u))g('sdwg').hidden=g('sdwv').hidden=g('sdwc').hidden=true;g('sdwc').textContent=cop()};
 const main=()=>{if(mode()==='b'){F.hidden=!file;F.disabled=file==='wait';F.textContent=file==='wait'?'Готую PDF…':'Надіслати PDF'}else{F.hidden=!T.value.trim()||!can({text:'a'});F.disabled=false;F.textContent='Надіслати'}};
 const draw=()=>{T.value=text();const p=mode()==='p';g('sdwk').hidden=!p||!(SND.groups(bk)||[]).some(x=>x.by&&gTotal(x)!=null);T.hidden=!p||!T.value;M.textContent=p?SND.groups(bk)===null?'Спершу відкрийте «Ціни» на картці.':!T.value?'Ціни ще не вказано.':SND.warn?.(bk)||'':'';links();main()};
