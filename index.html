@@ -97,7 +97,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 @media(prefers-reduced-motion:reduce){.c2 .ssn .pulse{animation:none}}
 @media(max-width:600px){.c2 .side{display:contents}.c2 .acts{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px}.c2 .acts>button,.c2 .acts>.grp{font-size:15px;min-height:44px}.c2 .ssn button{min-height:40px}}
 #md .in{padding:0 20px 24px}#md .bar{padding:8px 0}#md .bar button{background:var(--soft);color:var(--ink)}#md h2{margin:4px 0}#md p{margin:0 0 12px}.mdl{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:none}.mdl li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 16px;align-items:center;padding:14px;border-radius:18px;background:var(--soft)}.mdl :is(button,a){display:grid;place-items:center;min-height:44px;padding:8px 14px;border-radius:22px;background:var(--bg);color:var(--ink);font:700 16px/1.2 Raleway,Arial,sans-serif;text-align:center;text-decoration:none}.mdl li:has(span:empty){grid-template-columns:minmax(0,1fr)}.mdl span:empty{display:none}.mdl .go{background:var(--btn);color:var(--on)}.mdl span{font-size:15px;line-height:1.4}@media(max-width:480px){.mdl li{grid-template-columns:minmax(0,1fr)}}
-.bk{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:8px 20px 8px 16px}.bk::before{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(45deg)}
+header .bk{flex:none;margin:0;min-height:44px;background:#fff;color:#1B2E8E}header h1{display:flex;align-items:center;gap:20px}#lg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:20px;border-radius:14px;color:inherit}#lg:focus-visible{outline:3px solid #0f1d66;outline-offset:4px}[data-skin=sea] #lg:focus-visible{outline-color:#fff}@media(max-width:600px){header h1,#lg{gap:9px}header .bk{width:44px;padding:0;border-radius:50%;justify-content:center}header .bk::before{margin-left:5px;width:11px;height:11px}header .bk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bk:not([hidden])~h1 #lg>span{font-size:5vw;white-space:nowrap}}@media(max-width:359px){header>div{column-gap:8px}header .bk{width:38px;min-height:44px}header img{width:38px}}.bk{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:8px 20px 8px 16px}.bk::before{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(45deg)}
 #ldd summary{list-style:none;padding:11px 14px;border:1.5px solid #6C9CF0;border-radius:12px;text-decoration:none;background:light-dark(#fff,#16205c)}#ldd summary::after{content:'';float:right;width:8px;height:8px;margin:5px 2px 0 10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}#ldd summary::-webkit-details-marker{display:none}#ldq{margin:8px 0}#ldd #lands{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-height:230px;padding:4px 10px}#ldd #lands label{background:none;border-radius:0;border-bottom:1px solid var(--soft)}
 abbr{text-decoration:none}
 #pr .in{padding:0 20px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#pr .bar{padding:8px 0}#pr .bar button{background:var(--soft);color:var(--ink)}#pr h2{margin:4px 0}#pr h3{font-size:22px;margin:14px 0 0}#pr .tg{margin-top:10px}
@@ -124,7 +124,7 @@ abbr{text-decoration:none}
 .skn>div{position:absolute;right:0;top:52px;z-index:8;width:200px;padding:8px;border-radius:18px;background:light-dark(#fff,#16205c);box-shadow:0 8px 30px #0f1d6655}
 .skn button{display:flex;align-items:center;gap:12px;width:100%;padding:6px 12px;border-radius:12px;background:none;color:var(--ink);font-size:16px;text-align:left}.skn button:hover,.skn button[aria-pressed=true]{background:var(--soft)}
 .skn i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #6C9CF0}.skn button[aria-pressed=true]::after{content:"✓";margin-left:auto}
-::placeholder{color:var(--ink);opacity:.72}
+::placeholder{color:light-dark(#a9b1c0,#7884b0);opacity:1}
 #menu .skm{margin:4px 0 0;padding-top:8px;border-top:2px solid var(--soft)}#menu .skm p{display:flex;align-items:center;gap:12px;margin:0;padding:6px 16px;font-size:16px}#menu .skm button{min-height:44px;padding:6px 16px}#menu .skm button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
 @media(max-width:600px){.skn+#add{flex:1 1 40%}}
 </style>
@@ -147,8 +147,8 @@ addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header 
   if(!own)ref().then(r=>r?.get()).then(s=>{const k=s?.data?.()?.skin;if(!own&&S[k]){show(k);try{localStorage.setItem(K,k)}catch{}}}).catch(()=>{})})})();
 </script>
 </head><body>
-<header><div><img src="icon.png" alt=""><h1>Буклети й ціни</h1></div></header>
-<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 15:33</p></main>
+<header><div><button class="bk" id="bk" title="Назад" hidden><span>Назад</span></button><h1><a id="lg" href="#" title="Головна"><img src="icon.png" alt=""><span>Буклети й ціни</span></a></h1></div></header>
+<main><div id="list" tabindex="-1"></div><p class="upd">Оновлено 27.12.2026, 15:40</p></main>
 <dialog id="view" aria-label="Перегляд">
 <div class="bar"><b id="name"></b><button id="close" class="x" aria-label="Закрити">×</button></div>
 <div id="pages" tabindex="0"></div>
@@ -243,8 +243,8 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}
 // ---- Пошук за бюджетом: ціна з людини разом зі збором, якщо він окремо. Тури без ціни у вибраній групі лише перелічені внизу
 const BU={v:'',k:'10+1'},BUG=['10+1','12+1','15+1','20+1'],buMax=()=>{const x=parseFloat(BU.v.replace(/\s/g,'').replace(',','.'));return x>0?x:0};
 const gTotal=g=>{const p=each(g?.price)[0];return p>0?p+(g.feeIn?0:each(g.fee)[0]||0):null};
-const buForm=`<div class="bu"><div><label for="bv">Бюджет, €</label><input id="bv" inputmode="decimal" autocomplete="off" placeholder="300"></div><div><label for="bk">Група</label><select id="bk">${BUG.map(k=>`<option>${k}</option>`).join('')}</select></div></div>`;
-const buBind=draw=>{const v=document.getElementById('bv'),k=document.getElementById('bk');if(!v)return;v.value=BU.v;k.value=BU.k;v.oninput=()=>{BU.v=v.value;draw()};k.onchange=()=>{BU.k=k.value;draw()}};
+const buForm=`<div class="bu"><div><label for="bv">Бюджет, €</label><input id="bv" inputmode="decimal" autocomplete="off" placeholder="300"></div><div><label for="bgk">Група</label><select id="bgk">${BUG.map(k=>`<option>${k}</option>`).join('')}</select></div></div>`;
+const buBind=draw=>{const v=document.getElementById('bv'),k=document.getElementById('bgk');if(!v)return;v.value=BU.v;k.value=BU.k;v.oninput=()=>{BU.v=v.value;draw()};k.onchange=()=>{BU.k=k.value;draw()}};
 const buLine=g=>{const s=gTotal(g);return `<span class="bp">${s==null?'Ціни немає':`${money(s)} €`}</span>`};
 const buFind=(L,get,{card,pairs,twin,num,bad=()=>false})=>{const max=buMax(),sum=b=>bad(b)?null:gTotal(get(b)),by=(a,b)=>sum(a)-sum(b),P=L.filter(b=>sum(b)!=null).sort(by),in1=P.filter(b=>sum(b)<=max),near=P.filter(b=>sum(b)>max&&sum(b)<=max*1.1&&!in1.includes(twin(b)));
   const sec=(h,l)=>l.length?`<h2>${h(l.length)}</h2><section>${l.map(card).join('')}</section>`:'',ids=(t,l)=>l.length?`<p class="bn">${t}: ${l.map(b=>b.no).sort().join(', ')}</p>`:'';
@@ -298,8 +298,8 @@ const results=()=>{const w=plain(query).split(/\s+/).filter(Boolean),box=$('foun
   if(!w.length){box.innerHTML=`<h2>Країни</h2><nav class="lands">${codes.map(c=>`<a href="#country-${c}">${flag(c)}<b>${land[c]}</b><span>${num(pairs(books.filter(b=>b.countries.includes(c))).length)}</span></a>`).join('')}</nav>`;return}
   const l=pairs(sorted.filter(b=>w.every(x=>hay(b).includes(x))));
   box.innerHTML=l.length?`<h2>Знайдено: ${num(l.length)}</h2><section>${l.map(card).join('')}</section>`:'<h2>Нічого не знайдено</h2><p>Спробуйте країну, місто або назву туру.</p>'};
-const show=p=>{if(p===place)return;const first=place===null;place=p;const c=p.slice(8);
-  if(p)$('list').innerHTML=`<a class="back" href="#">Усі країни</a><h2 class="lh">${flag(c)}${land[c]}</h2><section>${pairs(sorted.filter(b=>b.countries.includes(c))).map(card).join('')}</section>`;
+const show=p=>{if(p===place)return;const first=place===null;place=p;const c=p.slice(8);$('bk').hidden=!p;if(p){query='';BU.v='';BU.k='10+1'}
+  if(p)$('list').innerHTML=`<h2 class="lh">${flag(c)}${land[c]}</h2><section>${pairs(sorted.filter(b=>b.countries.includes(c))).map(card).join('')}</section>`;
   else{$('list').innerHTML='<div class="hm"><div><label for="q">Пошук буклета</label><input id="q" type="search" autocomplete="off" placeholder="Країна, місто, назва туру або ID">'+(priced()?buForm:'')+'</div></div><div id="found" aria-live="polite"></div>';
     $('q').value=query;$('q').oninput=e=>{query=e.target.value;results()};buBind(results);results()}
   if(!first){scrollTo(0,0);$('list').focus({preventScroll:true})}};
@@ -343,5 +343,7 @@ $('zoom').onclick=()=>zoom(!pg.classList.contains('z'));
 pg.addEventListener('click',e=>{if(e.target.tagName!=='IMG'){v.close();return}const r=e.target.getBoundingClientRect();zoom(!pg.classList.contains('z'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
 pg.addEventListener('scroll',()=>n&&pg.children.length&&count(),{passive:true});
 v.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}});
-addEventListener('hashchange',route);route();
+$('bk').onclick=()=>{location.hash=''};$('lg').onclick=e=>{e.preventDefault();query='';BU.v='';BU.k='10+1';if(place==='')place=null;location.hash='';route();scrollTo(0,0)};
+// кнопка «Назад» телефону закриває відкрите вікно разом з екраном під ним
+addEventListener('hashchange',()=>{for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='view')d.close();route()});route();
 }</script></body></html>
